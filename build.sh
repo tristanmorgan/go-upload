@@ -1,6 +1,7 @@
 #!/bin/sh
 
-export DOCKER_HOST=ssh://tristan@inspirone.node.home.consul
+# export DOCKER_HOST=ssh://tristan@inspirone.node.home.consul
+unset DOCKER_HOST
 
 TS_VAR=$(date +%s)
 docker build --pull --progress plain --no-cache --platform=linux/arm64/v8 -t registry.service.home.consul/go-upload:$TS_VAR-arm64 .
